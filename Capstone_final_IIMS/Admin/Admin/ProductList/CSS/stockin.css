@@ -1,0 +1,259 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f6fc;
+    color: #18161f;
+    display: flex;
+
+    .side {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        width: 250px;
+        height: 100vh;
+        overflow-y: auto;
+        background-color: #18161f;
+        color: #f1edf8;
+        padding: 24px 18px;
+        border-right: 1px solid #272133;
+        flex-shrink: 0;
+
+        h2 {
+            margin: 0 0 22px;
+            padding-bottom: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1edf8;
+            border-bottom: 1px solid #272133;
+            word-break: break-word;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        li a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e6dff2;
+            background-color: #272133;
+            transition: background-color 0.18s ease, color 0.18s ease;
+
+            &:hover {
+                background-color: #533478;
+                color: #ffffff;
+            }
+
+            &.active {
+                background-color: #6d44a6;
+                color: #ffffff;
+                box-shadow: 0 0 0 1px #9a6fd6;
+            }
+        }
+    }
+
+    .main {
+        flex: 1;
+        min-width: 0;
+        padding: 28px 32px;
+        background-color: #f8f6fc;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        .section_card {
+            background-color: #ffffff;
+            border: 1px solid #e7e1f2;
+            border-radius: 14px;
+            padding: 26px 28px;
+            box-shadow: 0 6px 22px rgba(24, 22, 31, 0.05);
+
+            h2 {
+                margin: 0 0 18px;
+                font-size: 1.35rem;
+                font-weight: 700;
+                color: #18161f;
+            }
+        }
+
+        .stock_banner {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            font-size: 0.95rem;
+            color: #18161f;
+            background-color: #f3eff9;
+            border: 1px solid #e3dced;
+            border-radius: 10px;
+        }
+
+        .error-msg {
+            background-color: #fdecef;
+            border: 1px solid #e39bb0;
+            color: #8b1e3f;
+            border-radius: 8px;
+            padding: 11px 14px;
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .details-grid,
+        .stockin-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 18px 22px;
+            align-items: end;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            label {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #18161f;
+            }
+
+            input,
+            select {
+                width: 100%;
+                height: 44px;
+                padding: 0 14px;
+                font-size: 0.95rem;
+                font-family: inherit;
+                color: #18161f;
+                background-color: #ffffff;
+                border: 1px solid #d8cee8;
+                border-radius: 10px;
+                transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+
+                &:focus {
+                    outline: none;
+                    border-color: #4f2683;
+                    box-shadow: 0 0 0 3px rgba(79, 38, 131, 0.14);
+                }
+
+                &[readonly] {
+                    background-color: #f3eff9;
+                    border-color: #e3dced;
+                    color: #2b2538;
+                    font-weight: 500;
+                }
+            }
+        }
+
+        .actions-row {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            height: 44px;
+            min-width: 200px;
+            padding: 0 22px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: #ffffff;
+            background-color: #4f2683;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.18s ease, transform 0.1s ease;
+
+            &:hover {
+                background-color: #3d1c66;
+            }
+
+            &:active {
+                transform: translateY(1px);
+            }
+        }
+
+        .btn-cancel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            min-width: 180px;
+            padding: 0 22px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            text-decoration: none;
+            color: #18161f;
+            background-color: #f3eff9;
+            border: 1px solid #e3dced;
+            border-radius: 10px;
+            transition: background-color 0.18s ease, border-color 0.18s ease;
+
+            &:hover {
+                background-color: #e9e2f5;
+                border-color: #d4c8e8;
+            }
+        }
+
+        .back-btn {
+            max-width: 200px;
+        }
+    }
+}
+
+@media (max-width: 1100px) {
+    body .main .details-grid,
+    body .main .stockin-grid {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    body {
+        flex-direction: column;
+
+        .side {
+            position: static;
+            width: 100%;
+            height: auto;
+            min-height: auto;
+            overflow-y: visible;
+            border-right: none;
+            border-bottom: 1px solid #272133;
+        }
+
+        .main {
+            padding: 20px 16px;
+
+            .details-grid,
+            .stockin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-primary,
+            .btn-cancel {
+                width: 100%;
+            }
+        }
+    }
+}

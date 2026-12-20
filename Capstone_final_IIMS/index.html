@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIMS Home Page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .home-title {
+            margin: 0 0 28px;
+            font-size: 28px;
+            color: #111827;
+            text-align: center;
+        }
+        .portal-container {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 720px;
+            width: 100%;
+        }
+        .role-link {
+            text-decoration: none;
+            color: inherit;
+            flex: 1 1 260px;
+        }
+        .role-card {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 36px 24px;
+            text-align: center;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .role-card:hover {
+            border-color: #0d6efd;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+        .role-card h1 {
+            margin: 0 0 8px;
+            font-size: 24px;
+            color: #111827;
+        }
+        .role-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="home-title">Inventory Management System</h1>
+
+    <div class="portal-container">
+        <a href="/Capstone_final_IIMS/Admin/admin_LogIn_form.php" class="role-link">
+            <div class="role-card">
+                <h1>Admin</h1>
+                <p>Store &amp; Inventory Management</p>
+            </div>
+        </a>
+
+        <a href="/Capstone_final_IIMS/Cashier/cashier_logIn_form.php" class="role-link">
+            <div class="role-card">
+                <h1>Cashier</h1>
+                <p>Point of Sale &amp; Transactions</p>
+            </div>
+        </a>
+    </div>
+</body>
+</html>

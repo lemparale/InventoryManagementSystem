@@ -1,0 +1,229 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f1edf8;
+    color: #18161f;
+    display: flex;
+
+    .side {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        width: 250px;
+        height: 100vh;
+        overflow-y: auto;
+        background-color: #18161f;
+        color: #f1edf8;
+        padding: 24px 18px;
+        border-right: 1px solid #272133;
+        flex-shrink: 0;
+
+        h2 {
+            margin: 0 0 22px;
+            padding-bottom: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1edf8;
+            border-bottom: 1px solid #272133;
+            word-break: break-word;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        li a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e6dff2;
+            background-color: #272133;
+            transition: background-color 0.18s ease, color 0.18s ease;
+
+            &:hover {
+                background-color: #533478;
+                color: #ffffff;
+            }
+        }
+    }
+
+    .main {
+        flex: 1;
+        min-width: 0;
+        padding: 28px 32px;
+        background-color: #f1edf8;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        .update_cashier {
+            background-color: #ffffff;
+            border: 1px solid #d8cee8;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 28px -12px rgba(14, 13, 18, 0.14);
+
+            h1 {
+                margin: 0 0 18px;
+                font-size: 1.45rem;
+                font-weight: 700;
+                color: #18161f;
+            }
+
+            > p[style*="color: red"] {
+                background-color: #2b1424;
+                border: 1px solid #8c2d53;
+                color: #ffd6e4 !important;
+                border-radius: 8px;
+                padding: 12px 16px;
+                margin: 0 0 18px;
+                font-size: 0.9rem;
+                font-weight: 500;
+            }
+
+            > p {
+                margin: 0;
+                padding: 14px 16px;
+                border-radius: 8px;
+                background-color: #f7f4fc;
+                border: 1px solid #e3daf2;
+                color: #272133;
+                font-size: 0.925rem;
+
+                a {
+                    color: #533478;
+                    font-weight: 600;
+                    text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            form {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+                gap: 16px;
+                align-items: end;
+
+                > div {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+                }
+
+                label {
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: #18161f;
+                }
+
+                input[type="text"],
+                input[type="email"],
+                input[type="password"],
+                select {
+                    width: 100%;
+                    padding: 10px 12px;
+                    font-size: 0.925rem;
+                    font-family: inherit;
+                    color: #18161f;
+                    background-color: #ffffff;
+                    border: 1px solid #cbbdd9;
+                    border-radius: 8px;
+                    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+                    &:focus {
+                        outline: none;
+                        border-color: #533478;
+                        box-shadow: 0 0 0 3px rgba(83, 52, 120, 0.18);
+                    }
+                }
+
+                button[type="submit"] {
+                    padding: 11px 18px;
+                    font-size: 0.925rem;
+                    font-weight: 600;
+                    font-family: inherit;
+                    color: #ffffff;
+                    background-color: #533478;
+                    border: 1px solid #272133;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: background-color 0.18s ease, transform 0.1s ease;
+
+                    &:hover {
+                        background-color: #272133;
+                    }
+
+                    &:active {
+                        transform: translateY(1px);
+                    }
+                }
+
+                > a {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 11px 16px;
+                    border-radius: 8px;
+                    text-decoration: none;
+                    font-size: 0.9rem;
+                    font-weight: 600;
+                    color: #272133;
+                    background-color: #f1edf8;
+                    border: 1px solid #cbbdd9;
+                    transition: background-color 0.18s ease, color 0.18s ease;
+
+                    &:hover {
+                        background-color: #272133;
+                        color: #ffffff;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+
+        .side {
+            position: static;
+            width: 100%;
+            height: auto;
+            min-height: auto;
+            overflow-y: visible;
+            border-right: none;
+            border-bottom: 1px solid #272133;
+        }
+
+        .main {
+            padding: 20px 16px;
+
+            .update_cashier {
+                padding: 18px;
+
+                form {
+                    grid-template-columns: 1fr;
+                }
+            }
+        }
+    }
+}
